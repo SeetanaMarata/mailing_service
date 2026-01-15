@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить клиента{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <h1 class="mb-4">Удалить клиента</h1>
+
+        <div class="alert alert-danger">
+            <h4>Вы уверены, что хотите удалить клиента?</h4>
+            <p><strong>Email:</strong> {{ client.email }}</p>
+            <p><strong>Ф.И.О.:</strong> {{ client.full_name }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'clients:list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
