@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить рассылку{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <h1 class="mb-4">Удалить рассылку</h1>
+
+        <div class="alert alert-danger">
+            <h4>Вы уверены, что хотите удалить рассылку?</h4>
+            <p><strong>ID:</strong> {{ mailing.id }}</p>
+            <p><strong>Сообщение:</strong> {{ mailing.message.subject }}</p>
+            <p><strong>Получателей:</strong> {{ mailing.clients.count }}</p>
+            <p><strong>Статус:</strong> {{ mailing.get_status_display }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'mailings:list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

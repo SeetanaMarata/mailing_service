@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Рассылки{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4">Мои рассылки</h1>
+
+        <a href="{% url 'mailings:create' %}" class="btn btn-primary mb-3">Создать рассылку</a>
+
+        {% if mailings %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Начало</th>
+                    <th>Окончание</th>
+                    <th>Статус</th>
+                    <th>Сообщение</th>
+                    <th>Получателей</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mailing in mailings %}
+                <tr>
+                    <td>{{ mailing.id }}</td>
+                    <td>{{ mailing.start_time|date:"d.m.Y H:i" }}</td>
+                    <td>{{ mailing.end_time|date:"d.m.Y H:i" }}</td>
+                    <td>
+                        <span class="badge bg-{% if mailing.status == 'started' %}success{% elif mailing.status == 'completed' %}secondary{% else %}warning{% endif %}">
+                            {{ mailing.get_status_display }}
+                        </span>
+                    </td>
+                    <td>{{ mailing.message.subject|truncatechars:30 }}</td>
+                    <td>{{ mailing.clients.count }}</td>
+                    <td>
+    <a href="{% url 'mailings:update' mailing.pk %}" class="btn btn-sm btn-warning">Редактировать</a>
+    <a href="{% url 'mailings:delete' mailing.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+    <a href="{% url 'mailings:send' mailing.pk %}" class="btn btn-sm btn-success">Отправить</a>
+</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-info">
+            У вас пока нет рассылок. <a href="{% url 'mailings:create' %}">Создать первую рассылку</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

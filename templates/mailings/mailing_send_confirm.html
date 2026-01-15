@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Отправить рассылку{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <h1 class="mb-4">Отправить рассылку</h1>
+
+        <div class="alert alert-info">
+            <h4>Подтверждение отправки</h4>
+            <p><strong>ID:</strong> {{ mailing.id }}</p>
+            <p><strong>Сообщение:</strong> {{ mailing.message.subject }}</p>
+            <p><strong>Получателей:</strong> {{ mailing.clients.count }}</p>
+            <p><strong>Статус:</strong> {{ mailing.get_status_display }}</p>
+            <p><strong>Время начала:</strong> {{ mailing.start_time|date:"d.m.Y H:i" }}</p>
+            <p><strong>Время окончания:</strong> {{ mailing.end_time|date:"d.m.Y H:i" }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">Да, отправить сейчас</button>
+            <a href="{% url 'mailings:list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
